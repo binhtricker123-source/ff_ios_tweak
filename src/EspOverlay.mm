@@ -42,7 +42,7 @@ static bool world_to_screen(const Vec3& w, const Matrix4x4& vm, CGSize screen, V
     CGContextSetLineWidth(ctx, 1.5);
 
     for (const auto& b : _boxes) {
-        if (!CGRectIsFinite(b.rect)) continue;
+        if (CGRectIsInfinite(b.rect) || CGRectIsNull(b.rect)) continue;
         CGContextSetStrokeColorWithColor(ctx, [UIColor redColor].CGColor);
         CGContextStrokeRect(ctx, b.rect);
 
